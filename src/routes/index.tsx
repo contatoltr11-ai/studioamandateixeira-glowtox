@@ -58,7 +58,22 @@ const FAQ = [
   ["Como agendo?", "Pelo botão de WhatsApp. Nossa equipe responde e confirma o seu horário."],
 ] as const;
 
+/** Dias até o fim da aplicação (15/12), no fuso de Brasília. Calculado só no navegador. */
+function useFaltam() {
+  const [txt, setTxt] = useState("");
+  useEffect(() => {
+    const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    const [y = 0, m = 0, d = 0] = hoje.split("-").map(Number);
+    const dias = Math.round((Date.UTC(y, 11, 15) - Date.UTC(y, m - 1, d)) / 86400000);
+    if (m === 12 && dias === 0) setTxt("último dia");
+    else if (dias === 1) setTxt("falta 1 dia");
+    else if (dias > 1 && dias <= 31) setTxt(`faltam ${dias} dias`);
+  }, []);
+  return txt;
+}
+
 function Index() {
+  const faltam = useFaltam();
   const heroCta = useRef<HTMLDivElement>(null);
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
@@ -158,8 +173,8 @@ function Index() {
             <p className="font-serif text-6xl leading-none">R$ 999</p>
             <p className="mt-3 text-base text-muted-foreground">à vista no Pix ou <strong className="font-medium text-foreground">3x de R$ 333 sem juros</strong></p>
           </div>
-          <div className="mt-8"><WhatsappButton label="Garantir minha vaga" className="w-full whitespace-nowrap px-5" /></div>
-          <p className="mt-3 text-sm text-muted-foreground">Aplicação até 15/12 · vagas limitadas</p>
+          <div className="mt-8"><WhatsappButton className="w-full whitespace-nowrap px-5" /></div>
+          <p className="mt-3 text-sm text-muted-foreground">Aplicação até 15/12{faltam && ` · ${faltam}`}</p>
         </div>
       </section>
 
@@ -243,7 +258,7 @@ function Index() {
       <section className="bg-card px-6 py-20 text-center">
         <Spark />
         <h2 className="mx-auto mt-3 max-w-xl text-4xl md:text-5xl">Comece seu Réveillon com antecedência</h2>
-        <p className="mt-5 text-muted-foreground">Faça o Tox e ganhe o Glow: R$ 999 ou 3x de R$ 333 sem juros.<br />Aplicação da toxina até 15/12 · vagas limitadas.</p>
+        <p className="mt-5 text-muted-foreground">Faça o Tox e ganhe o Glow: R$ 999 ou 3x de R$ 333 sem juros.<br />Aplicação da toxina até 15/12{faltam && ` · ${faltam}`}.</p>
         <div className="mt-8"><WhatsappButton /></div>
       </section>
 
