@@ -124,11 +124,11 @@ function Index() {
           <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
           <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
             {([
-              [tox3, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 2346, false],
-              [glowRosto, "Glow · limpeza de pele", 1024, 1536, true],
+              [tox3, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 1650, false],
               [tox2, "Tox · Dra. Letícia Fonseca · CRO 79422", 908, 1600, false],
-              [glow, "Glow · limpeza de pele", 1199, 1729, false],
+              [glowRosto, "Glow · limpeza de pele", 1024, 1536, true],
               [tox, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 1654, false],
+              [glow, "Glow · limpeza de pele", 1199, 1729, false],
             ] as const).map(([img, cap, w, h, ladoALado]) => (
               <figure key={img.url} className="w-[80%] shrink-0 snap-center md:w-auto">
                 <div className="relative">
