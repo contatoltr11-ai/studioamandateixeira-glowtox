@@ -110,9 +110,9 @@ function Index() {
       <section className="mx-auto max-w-5xl px-6 py-20">
         <Eyebrow>COMO FUNCIONA</Eyebrow>
         <div className="mt-10 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Step n="01" title="Tox" text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
+          <Step n="01" title="Tox" img={tox.url} w={1320} h={1654} text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
           <div className="flex justify-center"><span className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 text-gold"><Plus className="h-5 w-5" /></span></div>
-          <Step n="02" title="Glow" text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
+          <Step n="02" title="Glow" img={glow.url} w={1199} h={1729} text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
         </div>
         <p className="mt-12 text-center font-serif text-2xl italic">Duas especialistas, um protocolo: cada etapa no seu tempo certo.</p>
       </section>
@@ -261,12 +261,20 @@ function Index() {
   );
 }
 
-function Step({ n, title, text }: { n: string; title: string; text: string }) {
+function Step({ n, title, text, img, w, h }: { n: string; title: string; text: string; img: string; w: number; h: number }) {
   return (
-    <article className="rounded-2xl border border-gold/30 bg-card p-8 shadow-soft">
+    <article className="overflow-hidden rounded-2xl border border-gold/30 bg-card shadow-soft">
+      <figure className="relative">
+        <img src={img} alt={`Antes e depois — ${title}`} loading="lazy" decoding="async" width={w} height={h}
+          className="aspect-[4/5] w-full object-cover" />
+        <span className="absolute right-3 top-3 rounded-full bg-ink/60 px-3 py-0.5 text-xs italic text-ivory">antes</span>
+        <span className="absolute bottom-3 right-3 rounded-full bg-ink/60 px-3 py-0.5 text-xs italic text-ivory">depois</span>
+      </figure>
+      <div className="p-8">
       <p className="text-xs tracking-[0.3em] text-gold">ETAPA {n}</p>
       <h3 className="mt-3 text-4xl">{title}</h3>
       <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
+      </div>
     </article>
   );
 }
