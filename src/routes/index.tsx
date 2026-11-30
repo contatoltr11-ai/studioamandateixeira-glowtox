@@ -10,7 +10,6 @@ import { trackWhatsappClick } from "@/lib/tracking";
 const duo = { url: "/images/amanda-e-dra-leticia.webp" };
 const tox = { url: "/images/tox-antes-depois.webp" };
 const glow = { url: "/images/glow-antes-depois.webp" };
-const glow2 = { url: "/images/glow-antes-depois-2.webp" };
 const s1 = { url: "/images/foto-6447.webp" };
 const s2 = { url: "/images/foto-6767.webp" };
 const s3 = { url: "/images/foto-7081.webp" };
@@ -101,8 +100,28 @@ function Index() {
         </a>
       </section>
 
+      {/* Resultados */}
+      <section className="bg-card px-6 py-20">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {([[tox, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 1654], [glow, "Glow · limpeza de pele", 1199, 1729]] as const).map(([img, cap, w, h]) => (
+              <figure key={img.url}>
+                <div className="relative">
+                  <img src={img.url} alt={`Antes e depois — ${cap}`} loading="lazy" decoding="async"
+                    width={w} height={h} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+                  <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-light">ANTES</span>
+                  <span className="absolute left-3 top-[calc(50%+0.75rem)] rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-light">DEPOIS</span>
+                </div>
+                <figcaption className="mt-3 text-sm tracking-wide text-muted-foreground">{cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2 */}
-      <section className="bg-card px-6 py-20 text-center">
+      <section className="px-6 py-20 text-center">
         <div className="mx-auto max-w-2xl">
           <Spark />
           <h2 className="mt-3 text-4xl md:text-5xl">O tempo certo para o resultado completo</h2>
@@ -121,28 +140,6 @@ function Index() {
           <Step n="02" title="Glow" text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
         </div>
         <p className="mt-12 text-center font-serif text-2xl italic">Duas especialistas, um protocolo: cada etapa no seu tempo certo.</p>
-      </section>
-
-      {/* 4 */}
-      <section className="bg-card px-6 py-20">
-        <div className="mx-auto max-w-5xl text-center">
-          <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
-          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-            {([[tox, "Tox · toxina botulínica", 1320, 1654], [glow, "Glow · limpeza de pele", 1199, 1729], [glow2, "Glow · limpeza de pele", 1080, 1920]] as const).map(([img, cap, w, h]) => (
-              <figure key={img.url} className="w-[80%] shrink-0 snap-center md:w-auto">
-                <div className="relative">
-                  <img src={img.url} alt={`Antes e depois — ${cap}`} loading="lazy" decoding="async"
-                    width={w} height={h} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
-                  <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-light">ANTES</span>
-                  <span className="absolute left-3 top-[calc(50%+0.75rem)] rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-light">DEPOIS</span>
-                </div>
-                <figcaption className="mt-3 text-sm tracking-wide text-muted-foreground">{cap}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-4 text-xs tracking-[0.2em] text-gold md:hidden">DESLIZE →</p>
-          <p className="mx-auto mt-8 max-w-lg text-sm text-muted-foreground">Imagens de clientes do Studio, publicadas com autorização. Os resultados podem variar de pessoa para pessoa.</p>
-        </div>
       </section>
 
       {/* Oferta */}
