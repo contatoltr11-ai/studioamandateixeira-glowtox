@@ -7,4 +7,8 @@ export const CNPJ = "32.422.962/0001-25";
 export const HOURS = ["Segunda a sexta · 9h às 19h", "Sábado · 9h às 13h"];
 export const INSTAGRAM = "studioamandateixeira";
 /** Depoimentos reais: { text, name }. Seção fica oculta enquanto vazio. */
-export const TESTIMONIALS: { text: string; name: string }[] = [];
+export const TESTIMONIALS: { text: string; name: string }[] = [
+  { text: "Excelente profissional, me tratou super bem, amei o trabalho dela e voltarei inúmeras vezes. Explica muito bem todos os procedimentos que irá fazer, e tem muita experiência na área e domínio sobre o assunto.", name: "Cinthia M." },
+  { text: "Atendimento maravilhoso, com profissionais perfeitas e ótimos valores.", name: "Andiara S." },
+  { text: "Eu amo, o melhor de Lavras em tudo!", name: "Luiza Z." },
+];

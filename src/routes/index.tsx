@@ -82,6 +82,9 @@ function Index() {
             <span className="text-right">Dra. Letícia Fonseca · CRO 79422</span>
           </figcaption>
         </figure>
+        <a href="#depoimentos" className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="tracking-wider text-gold">★★★★★</span> Avaliações 5 estrelas no Google
+        </a>
         <div ref={heroCta} className="mt-10 flex flex-col items-center gap-3">
           <WhatsappButton />
           <p className="text-sm tracking-wide text-muted-foreground">Aplicação até 15/12 · retorno em 15 dias incluso</p>
@@ -161,7 +164,7 @@ function Index() {
 
       {/* 6 */}
       {(
-        <section className="bg-ink px-6 py-20 text-ivory">
+        <section id="depoimentos" className="bg-ink px-6 py-20 text-ivory">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-4xl md:text-5xl">O que dizem nossas clientes</h2>
             <figure className="mx-auto mt-10 max-w-xs">
@@ -182,7 +185,7 @@ function Index() {
                 <blockquote key={t.name} className="rounded-2xl border border-gold/30 p-7 text-left">
                   <Spark />
                   <p className="mt-3 font-serif text-xl italic leading-snug">“{t.text}”</p>
-                  <footer className="mt-5 text-sm text-gold-light">{t.name}</footer>
+                  <footer className="mt-5 flex items-center justify-between text-sm text-gold-light"><span>{t.name}</span><span className="tracking-wider" aria-label="5 estrelas no Google">★★★★★ · Google</span></footer>
                 </blockquote>
               ))}
             </div>
