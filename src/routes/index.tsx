@@ -110,9 +110,9 @@ function Index() {
       <section className="mx-auto max-w-5xl px-6 py-20">
         <Eyebrow>COMO FUNCIONA</Eyebrow>
         <div className="mt-10 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Step n="01" title="Tox" img="/images/dra-leticia.webp" pos="50% 12%" who="Dra. Letícia Fonseca" text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
+          <Step n="01" title="Tox" text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
           <div className="flex justify-center"><span className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 text-gold"><Plus className="h-5 w-5" /></span></div>
-          <Step n="02" title="Glow" img="/images/amanda.webp" pos="50% 30%" who="Amanda Teixeira" text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
+          <Step n="02" title="Glow" text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
         </div>
         <p className="mt-12 text-center font-serif text-2xl italic">Duas especialistas, um protocolo: cada etapa no seu tempo certo.</p>
       </section>
@@ -261,18 +261,11 @@ function Index() {
   );
 }
 
-function Step({ n, title, text, img, pos, who }: { n: string; title: string; text: string; img: string; pos: string; who: string }) {
+function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
     <article className="rounded-2xl border border-gold/30 bg-card p-8 shadow-soft">
-      <div className="flex items-center gap-4">
-        <img src={img} alt={who} loading="lazy" decoding="async" width={128} height={128}
-          style={{ objectPosition: pos }} className="h-16 w-16 shrink-0 rounded-full border-2 border-gold/60 object-cover" />
-        <div>
-          <p className="text-xs tracking-[0.3em] text-gold">ETAPA {n}</p>
-          <p className="mt-1 text-sm text-muted-foreground">com {who}</p>
-        </div>
-      </div>
-      <h3 className="mt-5 text-4xl">{title}</h3>
+      <p className="text-xs tracking-[0.3em] text-gold">ETAPA {n}</p>
+      <h3 className="mt-3 text-4xl">{title}</h3>
       <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
     </article>
   );
