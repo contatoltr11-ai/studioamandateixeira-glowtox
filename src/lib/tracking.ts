@@ -23,4 +23,5 @@ export function track(event: string, params: Record<string, string> = {}) {
 
 export function trackWhatsappClick() {
   track("Contact", { content_name: "Glow & Tox" });
+  track("Lead", { content_name: "Glow & Tox" });
 }
