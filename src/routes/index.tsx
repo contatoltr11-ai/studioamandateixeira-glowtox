@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
-import duo from "@/assets/amanda-e-dra-leticia.webp.asset.json";
-import tox from "@/assets/tox-antes-depois.webp.asset.json";
-import glow from "@/assets/glow-antes-depois.webp.asset.json";
-import s1 from "@/assets/foto-6447.webp.asset.json";
-import s2 from "@/assets/foto-6767.webp.asset.json";
-import s3 from "@/assets/foto-7081.webp.asset.json";
 import { WhatsappButton, WhatsappIcon } from "@/components/WhatsappButton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ADDRESS, CNPJ, HOURS, INSTAGRAM, TESTIMONIALS, WHATSAPP_URL } from "@/lib/site";
 import { trackWhatsappClick } from "@/lib/tracking";
+
+/** Imagens servidas pelo próprio site (public/images), funcionam em qualquer hospedagem. */
+const duo = { url: "/images/amanda-e-dra-leticia.webp" };
+const tox = { url: "/images/tox-antes-depois.webp" };
+const glow = { url: "/images/glow-antes-depois.webp" };
+const s1 = { url: "/images/foto-6447.webp" };
+const s2 = { url: "/images/foto-6767.webp" };
+const s3 = { url: "/images/foto-7081.webp" };
 
 const TITLE = "Glow & Tox · Toxina botulínica e limpeza de pele em Lavras-MG | Studio Amanda Teixeira";
 const DESC = "Protocolo Glow & Tox: toxina botulínica com a Dra. Letícia Fonseca (CRO 79422) e limpeza de pele com Amanda Teixeira. Agende sua avaliação em Lavras-MG.";
@@ -115,9 +117,9 @@ function Index() {
       <section className="mx-auto max-w-5xl px-6 py-20">
         <h2 className="text-center text-4xl md:text-5xl">Quem cuida de você</h2>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
-          <Bio pos="30% 28%" name="Amanda Teixeira" role="Estética Regenerativa"
+          <Bio src="/images/amanda.webp" pos="50% 20%" name="Amanda Teixeira" role="Estética Regenerativa"
             text="Há mais de 5 anos dedicada à beleza natural do olhar e da pele. Especialista em sobrancelhas, cílios e lábios, une técnica e cuidado para realçar o que cada cliente tem de mais bonito." />
-          <Bio pos="70% 28%" name="Dra. Letícia Fonseca" role="CRO 79422"
+          <Bio src="/images/dra-leticia.webp" pos="50% 12%" name="Dra. Letícia Fonseca" role="CRO 79422"
             text="Cirurgiã-dentista com especialização em harmonização orofacial. Trabalha com planejamento individual e foco em resultados naturais, que respeitam a expressão de cada rosto." />
         </div>
       </section>
@@ -145,9 +147,9 @@ function Index() {
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-4xl md:text-5xl">Um espaço pensado para o seu momento</h2>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
-            <img src={s1.url} alt="Ambiente do Studio" loading="lazy" decoding="async" width={1600} height={1200} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
-            <img src={s2.url} alt="Sala de atendimento do Studio" loading="lazy" decoding="async" width={1440} height={1920} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
-            <img src={s3.url} alt="Detalhe do Studio" loading="lazy" decoding="async" width={1600} height={1200} className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover shadow-soft md:col-span-1 md:aspect-[4/5]" />
+            <img src={s1.url} alt="Recepção do Studio Amanda Teixeira decorada para o Natal" loading="lazy" decoding="async" width={1200} height={1600} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+            <img src={s2.url} alt="Café servido às clientes no Studio" loading="lazy" decoding="async" width={1600} height={2134} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+            <img src={s3.url} alt="Recepção do Studio Amanda Teixeira" loading="lazy" decoding="async" width={1200} height={1600} className="col-span-2 aspect-[4/3] w-full rounded-2xl object-cover shadow-soft md:col-span-1 md:aspect-[4/5]" />
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             <div className="space-y-6">
@@ -214,12 +216,12 @@ function Step({ n, title, text }: { n: string; title: string; text: string }) {
   );
 }
 
-function Bio({ pos, name, role, text }: { pos: string; name: string; role: string; text: string }) {
+function Bio({ src, pos, name, role, text }: { src: string; pos: string; name: string; role: string; text: string }) {
   return (
     <article className="text-center md:text-left">
       <div className="mx-auto h-48 w-48 overflow-hidden rounded-2xl shadow-soft md:mx-0">
-        <img src={duo.url} alt={name} loading="lazy" decoding="async" width={1600} height={1302}
-          style={{ transformOrigin: pos, transform: "scale(2)" }} className="h-full w-full object-cover" />
+        <img src={src} alt={name} loading="lazy" decoding="async" width={900} height={1200}
+          style={{ objectPosition: pos }} className="h-full w-full object-cover" />
       </div>
       <h3 className="mt-6 text-3xl">{name}</h3>
       <p className="mt-1 text-sm tracking-wide text-gold">{role}</p>
