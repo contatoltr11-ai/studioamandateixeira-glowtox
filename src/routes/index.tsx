@@ -37,7 +37,7 @@ const Spark = ({ className = "" }: { className?: string }) => <span aria-hidden 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-center gap-3 text-xs font-medium tracking-[0.3em] text-gold">
-      <span className="h-px w-10 bg-gold/60" />{children}<span className="h-px w-10 bg-gold/60" />
+      <span className="h-px w-6 shrink-0 bg-gold/60 sm:w-10" /><span className="whitespace-nowrap">{children}</span><span className="h-px w-6 shrink-0 bg-gold/60 sm:w-10" />
     </div>
   );
 }
@@ -133,9 +133,9 @@ function Index() {
           <Eyebrow>CONDIÇÃO RÉVEILLON</Eyebrow>
           <h2 className="mt-5 text-4xl leading-tight">Faça o Tox e ganhe o Glow</h2>
           <ul className="mt-7 space-y-3 text-left text-base">
-            <li className="flex gap-3"><Spark /> Toxina botulínica com a Dra. Letícia Fonseca</li>
-            <li className="flex gap-3"><Spark /> Limpeza de pele com Amanda Teixeira, <strong className="font-medium">de presente</strong></li>
-            <li className="flex gap-3"><Spark /> Retorno em 15 dias para ajustes, incluso</li>
+            <li className="flex gap-3"><Spark /><span>Toxina botulínica com a Dra. Letícia Fonseca</span></li>
+            <li className="flex gap-3"><Spark /><span>Limpeza de pele com Amanda Teixeira, <strong className="font-medium">de presente</strong></span></li>
+            <li className="flex gap-3"><Spark /><span>Retorno em 15 dias para ajustes, incluso</span></li>
           </ul>
           <div className="mt-8 border-t border-gold/30 pt-7">
             <p className="text-sm text-muted-foreground">Separado: <span className="line-through">R$ 1.249</span></p>
@@ -143,7 +143,7 @@ function Index() {
             <p className="font-serif text-6xl leading-none">R$ 999</p>
             <p className="mt-3 text-base text-muted-foreground">à vista no Pix ou <strong className="font-medium text-foreground">3x de R$ 333 sem juros</strong></p>
           </div>
-          <div className="mt-8"><WhatsappButton label="Quero garantir minha vaga" className="w-full" /></div>
+          <div className="mt-8"><WhatsappButton label="Garantir minha vaga" className="w-full whitespace-nowrap px-5" /></div>
           <p className="mt-3 text-sm text-muted-foreground">Aplicação até 15/12 · vagas limitadas</p>
         </div>
       </section>
