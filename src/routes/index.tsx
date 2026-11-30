@@ -8,8 +8,8 @@ import { trackWhatsappClick } from "@/lib/tracking";
 
 /** Imagens servidas pelo próprio site (public/images), funcionam em qualquer hospedagem. */
 const duo = { url: "/images/amanda-e-dra-leticia.webp" };
-const tox = { url: "/images/tox-antes-depois-leticia.webp" };
-const glow2 = { url: "/images/glow-antes-depois-2.webp" };
+const tox = { url: "/images/tox-antes-depois.webp" };
+const glow = { url: "/images/glow-antes-depois.webp" };
 const s1 = { url: "/images/foto-6447.webp" };
 const s2 = { url: "/images/foto-6767.webp" };
 const s3 = { url: "/images/foto-7081.webp" };
@@ -67,6 +67,10 @@ function Index() {
   }, []);
   return (
     <div className="bg-background pb-24 text-foreground md:pb-0">
+      {/* Faixa de oferta */}
+      <a href="#oferta" className="block bg-ink px-4 py-2.5 text-center text-[13px] tracking-wide text-ivory">
+        <span className="text-gold">✦</span> Faça o Tox e <span className="font-medium text-gold-light">ganhe o Glow</span> · até 15/12 <span className="text-gold">✦</span>
+      </a>
       {/* 1 Hero */}
       <section className="mx-auto max-w-5xl px-6 pt-14 pb-20 text-center md:pt-20">
         <Eyebrow>EDIÇÃO RÉVEILLON</Eyebrow>
@@ -118,10 +122,10 @@ function Index() {
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {[[tox, "Tox · toxina botulínica", 1038, 1058], [glow2, "Glow · limpeza de pele", 1080, 1920]].map(([img, cap, w, h]) => (
+            {[[tox, "Tox · toxina botulínica", 1320, 1654], [glow, "Glow · limpeza de pele", 1199, 1729]].map(([img, cap, w, h]) => (
               <figure key={cap as string}>
                 <img src={(img as { url: string }).url} alt={`Antes e depois — ${cap as string}`} loading="lazy" decoding="async"
-                  width={w as number} height={h as number} className={`${(w as number) >= (h as number) * 0.95 ? "aspect-square" : "aspect-[4/5]"} w-full rounded-2xl object-cover shadow-soft`} />
+                  width={w as number} height={h as number} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
                 <figcaption className="mt-3 text-sm tracking-wide text-muted-foreground">{cap as string}</figcaption>
               </figure>
             ))}
