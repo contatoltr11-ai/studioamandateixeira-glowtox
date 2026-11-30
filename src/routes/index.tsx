@@ -8,8 +8,9 @@ import { trackWhatsappClick } from "@/lib/tracking";
 
 /** Imagens servidas pelo próprio site (public/images), funcionam em qualquer hospedagem. */
 const duo = { url: "/images/amanda-e-dra-leticia.webp" };
-const tox = { url: "/images/tox-antes-depois.webp" };
+const tox = { url: "/images/tox-antes-depois-leticia.webp" };
 const glow = { url: "/images/glow-antes-depois.webp" };
+const glow2 = { url: "/images/glow-antes-depois-2.webp" };
 const s1 = { url: "/images/foto-6447.webp" };
 const s2 = { url: "/images/foto-6767.webp" };
 const s3 = { url: "/images/foto-7081.webp" };
@@ -110,7 +111,7 @@ function Index() {
       <section className="mx-auto max-w-5xl px-6 py-20">
         <Eyebrow>COMO FUNCIONA</Eyebrow>
         <div className="mt-10 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Step n="01" title="Tox" img={tox.url} w={1320} h={1654} text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
+          <Step n="01" title="Tox" img={tox.url} w={1038} h={1058} side text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
           <div className="flex justify-center"><span className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 text-gold"><Plus className="h-5 w-5" /></span></div>
           <Step n="02" title="Glow" img={glow.url} w={1199} h={1729} text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
         </div>
@@ -122,10 +123,10 @@ function Index() {
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {[[tox, "Tox · toxina botulínica", 1320, 1654], [glow, "Glow · limpeza de pele", 1199, 1729]].map(([img, cap, w, h]) => (
+            {[[tox, "Tox · toxina botulínica", 1038, 1058], [glow2, "Glow · limpeza de pele", 1080, 1920]].map(([img, cap, w, h]) => (
               <figure key={cap as string}>
                 <img src={(img as { url: string }).url} alt={`Antes e depois — ${cap as string}`} loading="lazy" decoding="async"
-                  width={w as number} height={h as number} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+                  width={w as number} height={h as number} className={`${(w as number) >= (h as number) * 0.95 ? "aspect-square" : "aspect-[4/5]"} w-full rounded-2xl object-cover shadow-soft`} />
                 <figcaption className="mt-3 text-sm tracking-wide text-muted-foreground">{cap as string}</figcaption>
               </figure>
             ))}
@@ -261,13 +262,13 @@ function Index() {
   );
 }
 
-function Step({ n, title, text, img, w, h }: { n: string; title: string; text: string; img: string; w: number; h: number }) {
+function Step({ n, title, text, img, w, h, side = false }: { n: string; title: string; text: string; img: string; w: number; h: number; side?: boolean }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-gold/30 bg-card shadow-soft">
       <figure className="relative">
         <img src={img} alt={`Antes e depois — ${title}`} loading="lazy" decoding="async" width={w} height={h}
-          className="aspect-[4/5] w-full object-cover" />
-        <span className="absolute right-3 top-3 rounded-full bg-ink/60 px-3 py-0.5 text-xs italic text-ivory">antes</span>
+          className={`${side ? "aspect-square" : "aspect-[4/5]"} w-full object-cover`} />
+        <span className={`absolute rounded-full bg-ink/60 px-3 py-0.5 text-xs italic text-ivory ${side ? "bottom-3 left-3" : "right-3 top-3"}`}>antes</span>
         <span className="absolute bottom-3 right-3 rounded-full bg-ink/60 px-3 py-0.5 text-xs italic text-ivory">depois</span>
       </figure>
       <div className="p-8">
