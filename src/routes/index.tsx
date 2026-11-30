@@ -14,7 +14,8 @@ const s1 = { url: "/images/foto-6447.webp" };
 const s2 = { url: "/images/foto-6767.webp" };
 const s3 = { url: "/images/foto-7081.webp" };
 
-const TITLE = "Glow & Tox · Toxina botulínica e limpeza de pele em Lavras-MG | Studio Amanda Teixeira";
+const SITE_URL = "https://studioamandateixeira-glowtox.vercel.app/";
+const TITLE ="Glow & Tox · Toxina botulínica e limpeza de pele em Lavras-MG | Studio Amanda Teixeira";
 const DESC = "Protocolo Glow & Tox: toxina botulínica com a Dra. Letícia Fonseca (CRO 79422) e limpeza de pele com Amanda Teixeira. Agende sua avaliação em Lavras-MG.";
 
 export const Route = createFileRoute("/")({
@@ -25,6 +26,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: `${SITE_URL}images/og-glowtox.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -76,8 +81,12 @@ function Index() {
         <Eyebrow>EDIÇÃO RÉVEILLON</Eyebrow>
         <h1 className="mt-6 text-6xl leading-none md:text-8xl">Glow <Amp /> Tox</h1>
         <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-          Pele iluminada e expressão descansada para chegar ao Réveillon com o resultado completo.
+          Toxina botulínica com a Dra. Letícia + limpeza de pele de presente. Pele iluminada e expressão descansada para chegar ao Réveillon.
         </p>
+        <div ref={heroCta} className="mt-10 flex flex-col items-center gap-3">
+          <WhatsappButton />
+          <p className="text-sm tracking-wide text-muted-foreground">Aplicação até 15/12 · retorno em 15 dias incluso</p>
+        </div>
         <figure className="mx-auto mt-10 max-w-3xl">
           <img src={duo.url} alt="Amanda Teixeira e Dra. Letícia Fonseca no Studio" width={1600} height={1302}
             fetchPriority="high" className="aspect-[16/13] w-full rounded-2xl object-cover shadow-soft" />
@@ -89,10 +98,6 @@ function Index() {
         <a href="#depoimentos" className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="tracking-wider text-gold">★★★★★</span> Avaliações 5 estrelas no Google
         </a>
-        <div ref={heroCta} className="mt-10 flex flex-col items-center gap-3">
-          <WhatsappButton />
-          <p className="text-sm tracking-wide text-muted-foreground">Aplicação até 15/12 · retorno em 15 dias incluso</p>
-        </div>
       </section>
 
       {/* 2 */}
