@@ -1,0 +1,229 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Plus } from "lucide-react";
+import duo from "@/assets/amanda-e-dra-leticia.webp.asset.json";
+import tox from "@/assets/tox-antes-depois.webp.asset.json";
+import glow from "@/assets/glow-antes-depois.webp.asset.json";
+import s1 from "@/assets/foto-6447.webp.asset.json";
+import s2 from "@/assets/foto-6767.webp.asset.json";
+import s3 from "@/assets/foto-7081.webp.asset.json";
+import { WhatsappButton, WhatsappIcon } from "@/components/WhatsappButton";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ADDRESS, CNPJ, HOURS, INSTAGRAM, TESTIMONIALS, WHATSAPP_URL } from "@/lib/site";
+import { trackWhatsappClick } from "@/lib/tracking";
+
+const TITLE = "Glow & Tox · Toxina botulínica e limpeza de pele em Lavras-MG | Studio Amanda Teixeira";
+const DESC = "Protocolo Glow & Tox: toxina botulínica com a Dra. Letícia Fonseca (CRO 79422) e limpeza de pele com Amanda Teixeira. Agende sua avaliação em Lavras-MG.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+const Amp = () => <em className="font-serif italic text-gold">&amp;</em>;
+const Spark = ({ className = "" }: { className?: string }) => <span aria-hidden className={`text-gold ${className}`}>✦</span>;
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-center gap-3 text-[11px] font-medium tracking-[0.3em] text-gold">
+      <span className="h-px w-10 bg-gold/60" />{children}<span className="h-px w-10 bg-gold/60" />
+    </div>
+  );
+}
+
+const FAQ = [
+  ["Dói?", "O desconforto é mínimo e passageiro. Avaliamos cada caso para o seu conforto."],
+  ["Quanto tempo dura a toxina?", "Em média, de 4 a 6 meses, variando de pessoa para pessoa."],
+  ["Posso fazer as duas etapas no mesmo dia?", "Não. A limpeza é feita cerca de 7 dias após a toxina, para não pressionar a região tratada e garantir o melhor resultado."],
+  ["Fica com aspecto artificial?", "Nosso foco é a naturalidade: o planejamento é individual e respeita a sua expressão."],
+  ["Quem não pode fazer?", "Gestantes, lactantes e algumas condições de saúde. Tudo é avaliado na consulta."],
+  ["Como agendo?", "Pelo botão de WhatsApp. Nossa equipe responde e confirma o seu horário."],
+] as const;
+
+function Index() {
+  return (
+    <div className="bg-background pb-24 text-foreground md:pb-0">
+      {/* 1 Hero */}
+      <section className="mx-auto max-w-5xl px-6 pt-14 pb-20 text-center md:pt-20">
+        <Eyebrow>EDIÇÃO RÉVEILLON</Eyebrow>
+        <h1 className="mt-6 text-6xl leading-none md:text-8xl">Glow <Amp /> Tox</h1>
+        <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
+          Pele iluminada e expressão descansada para chegar ao Réveillon com o resultado completo.
+        </p>
+        <figure className="mx-auto mt-10 max-w-3xl">
+          <img src={duo.url} alt="Amanda Teixeira e Dra. Letícia Fonseca no Studio" width={1600} height={1302}
+            fetchPriority="high" className="aspect-[16/13] w-full rounded-2xl object-cover shadow-soft" />
+          <figcaption className="mt-4 grid grid-cols-2 gap-4 text-xs text-muted-foreground sm:text-sm">
+            <span className="text-left">Amanda Teixeira · Estética Regenerativa</span>
+            <span className="text-right">Dra. Letícia Fonseca · CRO 79422</span>
+          </figcaption>
+        </figure>
+        <div className="mt-10 flex flex-col items-center gap-3">
+          <WhatsappButton />
+          <p className="text-xs tracking-wide text-muted-foreground">Aplicação até 15/12 · vagas limitadas</p>
+        </div>
+      </section>
+
+      {/* 2 */}
+      <section className="bg-card px-6 py-20 text-center">
+        <div className="mx-auto max-w-2xl">
+          <Spark />
+          <h2 className="mt-3 text-4xl md:text-5xl">O tempo certo para o resultado completo</h2>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            A toxina botulínica leva de 7 a 15 dias para atingir o efeito completo. Por isso, a aplicação até 15/12 garante que você chegue às festas com a expressão descansada e natural, sem correria.
+          </p>
+        </div>
+      </section>
+
+      {/* 3 */}
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <Eyebrow>COMO FUNCIONA</Eyebrow>
+        <div className="mt-10 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
+          <Step n="01" title="Tox" text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12." />
+          <div className="flex justify-center"><span className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 text-gold"><Plus className="h-5 w-5" /></span></div>
+          <Step n="02" title="Glow" text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
+        </div>
+        <p className="mt-12 text-center font-serif text-2xl italic">Duas especialistas, um protocolo: cada etapa no seu tempo certo.</p>
+      </section>
+
+      {/* 4 */}
+      <section className="bg-card px-6 py-20">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {[[tox, "Tox · toxina botulínica", 1320, 1654], [glow, "Glow · limpeza de pele", 1199, 1729]].map(([img, cap, w, h]) => (
+              <figure key={cap as string}>
+                <img src={(img as { url: string }).url} alt={`Antes e depois — ${cap as string}`} loading="lazy" decoding="async"
+                  width={w as number} height={h as number} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+                <figcaption className="mt-3 text-sm tracking-wide text-muted-foreground">{cap as string}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-lg text-xs text-muted-foreground">Imagens de clientes do Studio, publicadas com autorização. Os resultados podem variar de pessoa para pessoa.</p>
+        </div>
+      </section>
+
+      {/* 5 */}
+      <section className="mx-auto max-w-5xl px-6 py-20">
+        <h2 className="text-center text-4xl md:text-5xl">Quem cuida de você</h2>
+        <div className="mt-12 grid gap-12 md:grid-cols-2">
+          <Bio pos="30% 28%" name="Amanda Teixeira" role="Estética Regenerativa"
+            text="Há mais de 5 anos dedicada à beleza natural do olhar e da pele. Especialista em sobrancelhas, cílios e lábios, une técnica e cuidado para realçar o que cada cliente tem de mais bonito." />
+          <Bio pos="70% 28%" name="Dra. Letícia Fonseca" role="CRO 79422"
+            text="Cirurgiã-dentista com especialização em harmonização orofacial. Trabalha com planejamento individual e foco em resultados naturais, que respeitam a expressão de cada rosto." />
+        </div>
+      </section>
+
+      {/* 6 */}
+      {TESTIMONIALS.length > 0 && (
+        <section className="bg-ink px-6 py-20 text-ivory">
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="text-4xl md:text-5xl">O que dizem nossas clientes</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {TESTIMONIALS.map((t) => (
+                <blockquote key={t.name} className="rounded-2xl border border-gold/30 p-7 text-left">
+                  <Spark />
+                  <p className="mt-3 font-serif text-xl italic leading-snug">“{t.text}”</p>
+                  <footer className="mt-5 text-sm text-gold-light">{t.name}</footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7 */}
+      <section className="bg-card px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-center text-4xl md:text-5xl">Um espaço pensado para o seu momento</h2>
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+            <img src={s1.url} alt="Ambiente do Studio" loading="lazy" decoding="async" width={1600} height={1200} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+            <img src={s2.url} alt="Sala de atendimento do Studio" loading="lazy" decoding="async" width={1440} height={1920} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+            <img src={s3.url} alt="Detalhe do Studio" loading="lazy" decoding="async" width={1600} height={1200} className="col-span-2 aspect-[16/9] w-full rounded-2xl object-cover shadow-soft md:col-span-1 md:aspect-[4/5]" />
+          </div>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            <div className="space-y-6">
+              <div><p className="text-[11px] font-medium tracking-[0.3em] text-gold">ENDEREÇO</p><p className="mt-2">{ADDRESS}</p></div>
+              <div><p className="text-[11px] font-medium tracking-[0.3em] text-gold">HORÁRIO</p>{HOURS.map((h) => <p key={h} className="mt-2">{h}</p>)}</div>
+            </div>
+            <iframe title="Mapa do Studio Amanda Teixeira" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`}
+              className="h-64 w-full rounded-2xl border-0 shadow-soft" />
+          </div>
+        </div>
+      </section>
+
+      {/* 8 */}
+      <section className="mx-auto max-w-2xl px-6 py-20">
+        <h2 className="text-center text-4xl md:text-5xl">Dúvidas frequentes</h2>
+        <Accordion type="single" collapsible className="mt-10">
+          {FAQ.map(([q, a]) => (
+            <AccordionItem key={q} value={q} className="border-gold/30">
+              <AccordionTrigger className="font-serif text-xl font-medium hover:no-underline">{q}</AccordionTrigger>
+              <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+
+      {/* 9 */}
+      <section className="bg-card px-6 py-20 text-center">
+        <Spark />
+        <h2 className="mx-auto mt-3 max-w-xl text-4xl md:text-5xl">Comece seu Réveillon com antecedência</h2>
+        <p className="mt-5 text-muted-foreground">Vagas limitadas para dezembro. Aplicação da toxina até 15/12.</p>
+        <div className="mt-8"><WhatsappButton /></div>
+      </section>
+
+      {/* 10 */}
+      <footer className="border-t border-gold/30 px-6 py-12 text-center text-xs leading-relaxed text-muted-foreground">
+        <p className="font-serif text-lg text-foreground">Studio Amanda Teixeira · Lavras-MG</p>
+        <p className="mt-2">Responsável técnica pelos procedimentos com toxina: Dra. Letícia Fonseca · CRO 79422</p>
+        <p>CNPJ: {CNPJ}</p>
+        <p className="mt-4 flex justify-center gap-5">
+          <Link to="/privacidade" className="underline-offset-4 hover:underline">Política de Privacidade</Link>
+          <a href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">@{INSTAGRAM}</a>
+        </p>
+      </footer>
+
+      {/* Mobile sticky */}
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/30 bg-background/90 p-3 backdrop-blur md:hidden">
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsappClick}
+          className="flex w-full items-center justify-center gap-2.5 rounded-full bg-gold-gradient py-3.5 text-sm font-medium text-ink shadow-soft">
+          <WhatsappIcon /> Agendar minha avaliação
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function Step({ n, title, text }: { n: string; title: string; text: string }) {
+  return (
+    <article className="rounded-2xl border border-gold/30 bg-card p-8 shadow-soft">
+      <p className="text-[11px] tracking-[0.3em] text-gold">ETAPA {n}</p>
+      <h3 className="mt-3 text-4xl">{title}</h3>
+      <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
+    </article>
+  );
+}
+
+function Bio({ pos, name, role, text }: { pos: string; name: string; role: string; text: string }) {
+  return (
+    <article className="text-center md:text-left">
+      <div className="mx-auto h-48 w-48 overflow-hidden rounded-2xl shadow-soft md:mx-0">
+        <img src={duo.url} alt={name} loading="lazy" decoding="async" width={1600} height={1302}
+          style={{ transformOrigin: pos, transform: "scale(2)" }} className="h-full w-full object-cover" />
+      </div>
+      <h3 className="mt-6 text-3xl">{name}</h3>
+      <p className="mt-1 text-sm tracking-wide text-gold">{role}</p>
+      <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
+    </article>
+  );
+}
