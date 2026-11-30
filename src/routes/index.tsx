@@ -118,9 +118,9 @@ function Index() {
         <h2 className="text-center text-4xl md:text-5xl">Quem cuida de você</h2>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           <Bio src="/images/amanda.webp" pos="50% 30%" name="Amanda Teixeira" role="Estética Regenerativa"
-            text="Há mais de 5 anos dedicada à beleza natural do olhar e da pele. Especialista em sobrancelhas, cílios e lábios, une técnica e cuidado para realçar o que cada cliente tem de mais bonito." />
-          <Bio src="/images/dra-leticia.webp" pos="50% 12%" name="Dra. Letícia Fonseca" role="CRO 79422"
-            text="Cirurgiã-dentista com especialização em harmonização orofacial. Trabalha com planejamento individual e foco em resultados naturais, que respeitam a expressão de cada rosto." />
+            text="Sua beleza, minha especialidade. Especialista em estética regenerativa, com formação em Biomedicina, cuida de pele, sobrancelhas, saúde capilar e remoção a laser." />
+          <Bio src="/images/dra-leticia.webp" pos="50% 12%" name="Dra. Letícia Fonseca" role="CRO-MG 79422 · Criadora do Método ESSENCE"
+            text="Especialista em revelar a melhor versão de cada rosto. Atua com perfiloplastia, toxina botulínica e Protocolo 3D Olheiras, é mentora de profissionais e atende em Minas Gerais e São Paulo." />
         </div>
       </section>
 
