@@ -26,6 +26,7 @@ function Privacy() {
         <p>Esta página não possui formulários. Quando você clica no botão de WhatsApp, a conversa acontece diretamente no aplicativo, e usamos seu nome e telefone apenas para agendar e acompanhar seu atendimento.</p>
         <h2 className="pt-4 text-2xl text-foreground">Cookies e Pixel da Meta</h2>
         <p>Utilizamos cookies e o Pixel da Meta (Facebook/Instagram) para medir visitas, entender quais anúncios trazem clientes e exibir anúncios mais relevantes. O Pixel registra informações como páginas visitadas, cliques no botão de WhatsApp e a origem da visita (parâmetros de campanha). Esses dados são tratados pela Meta conforme a política de privacidade dela.</p>
+        <p>Também usamos o Microsoft Clarity para entender como as visitantes navegam pela página (mapas de calor e gravações anônimas de sessão), com o objetivo de melhorar a experiência. Os dados são tratados pela Microsoft conforme a política de privacidade dela.</p>
         <p>Você pode bloquear cookies nas configurações do seu navegador e gerenciar anúncios nas configurações de privacidade da sua conta Meta.</p>
         <h2 className="pt-4 text-2xl text-foreground">Seus direitos</h2>
         <p>Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo nosso WhatsApp ou Instagram.</p>
