@@ -117,7 +117,7 @@ function Index() {
       <section className="mx-auto max-w-5xl px-6 py-20">
         <h2 className="text-center text-4xl md:text-5xl">Quem cuida de você</h2>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
-          <Bio src="/images/amanda.webp" pos="50% 20%" name="Amanda Teixeira" role="Estética Regenerativa"
+          <Bio src="/images/amanda.webp" pos="50% 30%" name="Amanda Teixeira" role="Estética Regenerativa"
             text="Há mais de 5 anos dedicada à beleza natural do olhar e da pele. Especialista em sobrancelhas, cílios e lábios, une técnica e cuidado para realçar o que cada cliente tem de mais bonito." />
           <Bio src="/images/dra-leticia.webp" pos="50% 12%" name="Dra. Letícia Fonseca" role="CRO 79422"
             text="Cirurgiã-dentista com especialização em harmonização orofacial. Trabalha com planejamento individual e foco em resultados naturais, que respeitam a expressão de cada rosto." />
@@ -125,11 +125,24 @@ function Index() {
       </section>
 
       {/* 6 */}
-      {TESTIMONIALS.length > 0 && (
+      {(
         <section className="bg-ink px-6 py-20 text-ivory">
           <div className="mx-auto max-w-5xl text-center">
             <h2 className="text-4xl md:text-5xl">O que dizem nossas clientes</h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <figure className="mx-auto mt-10 max-w-xs">
+              <video
+                src="/videos/depoimento-dra-leticia.mp4"
+                poster="/images/depoimento-poster.webp"
+                controls
+                playsInline
+                preload="none"
+                width={590}
+                height={1280}
+                className="aspect-[590/1280] w-full rounded-2xl border border-gold/30 object-cover shadow-soft"
+              />
+              <figcaption className="mt-4 text-sm text-gold-light">Depoimento de uma cliente sobre a Dra. Letícia Fonseca</figcaption>
+            </figure>
+            <div className={TESTIMONIALS.length > 0 ? "mt-10 grid gap-6 md:grid-cols-3" : "hidden"}>
               {TESTIMONIALS.map((t) => (
                 <blockquote key={t.name} className="rounded-2xl border border-gold/30 p-7 text-left">
                   <Spark />
