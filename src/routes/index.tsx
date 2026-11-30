@@ -11,6 +11,7 @@ const duo = { url: "/images/amanda-e-dra-leticia.webp" };
 const tox = { url: "/images/tox-antes-depois.webp" };
 const glow = { url: "/images/glow-antes-depois.webp" };
 const tox2 = { url: "/images/tox-antes-depois-2.webp" };
+const tox3 = { url: "/images/tox-antes-depois-3.webp" };
 const glowRosto = { url: "/images/glow-antes-depois-rosto.webp" };
 const s1 = { url: "/images/foto-6447.webp" };
 const s2 = { url: "/images/foto-6767.webp" };
@@ -121,12 +122,13 @@ function Index() {
       <section className="bg-card px-6 py-20">
         <div className="mx-auto max-w-5xl text-center">
           <h2 className="text-4xl md:text-5xl">Resultados de clientes do Studio</h2>
-          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
             {([
-              [tox2, "Tox · Dra. Letícia Fonseca · CRO 79422", 908, 1600, false],
+              [tox3, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 2346, false],
               [glowRosto, "Glow · limpeza de pele", 1024, 1536, true],
-              [tox, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 1654, false],
+              [tox2, "Tox · Dra. Letícia Fonseca · CRO 79422", 908, 1600, false],
               [glow, "Glow · limpeza de pele", 1199, 1729, false],
+              [tox, "Tox · Dra. Letícia Fonseca · CRO 79422", 1320, 1654, false],
             ] as const).map(([img, cap, w, h, ladoALado]) => (
               <figure key={img.url} className="w-[80%] shrink-0 snap-center md:w-auto">
                 <div className="relative">
