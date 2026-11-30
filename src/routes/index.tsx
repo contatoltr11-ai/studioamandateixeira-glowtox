@@ -67,6 +67,10 @@ function Index() {
   }, []);
   return (
     <div className="bg-background pb-24 text-foreground md:pb-0">
+      {/* Faixa de oferta */}
+      <a href="#oferta" className="block bg-ink px-4 py-2.5 text-center text-[13px] tracking-wide text-ivory">
+        <span className="text-gold">✦</span> Faça o Tox e <span className="font-medium text-gold-light">ganhe o Glow</span> · até 15/12 <span className="text-gold">✦</span>
+      </a>
       {/* 1 Hero */}
       <section className="mx-auto max-w-5xl px-6 pt-14 pb-20 text-center md:pt-20">
         <Eyebrow>EDIÇÃO RÉVEILLON</Eyebrow>
@@ -131,7 +135,7 @@ function Index() {
       </section>
 
       {/* Oferta */}
-      <section className="px-6 py-20">
+      <section id="oferta" className="scroll-mt-4 px-6 py-20">
         <div className="mx-auto max-w-md rounded-3xl border border-gold/40 bg-card p-8 text-center shadow-soft">
           <Eyebrow>CONDIÇÃO RÉVEILLON</Eyebrow>
           <h2 className="mt-5 text-4xl leading-tight">Faça o Tox e ganhe o Glow</h2>
