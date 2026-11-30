@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { WhatsappButton, WhatsappIcon } from "@/components/WhatsappButton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -35,7 +36,7 @@ const Spark = ({ className = "" }: { className?: string }) => <span aria-hidden 
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-center gap-3 text-[11px] font-medium tracking-[0.3em] text-gold">
+    <div className="flex items-center justify-center gap-3 text-xs font-medium tracking-[0.3em] text-gold">
       <span className="h-px w-10 bg-gold/60" />{children}<span className="h-px w-10 bg-gold/60" />
     </div>
   );
@@ -47,10 +48,23 @@ const FAQ = [
   ["Posso fazer as duas etapas no mesmo dia?", "Não. A limpeza é feita cerca de 7 dias após a toxina, para não pressionar a região tratada e garantir o melhor resultado."],
   ["Fica com aspecto artificial?", "Nosso foco é a naturalidade: o planejamento é individual e respeita a sua expressão."],
   ["Quem não pode fazer?", "Gestantes, lactantes e algumas condições de saúde. Tudo é avaliado na consulta."],
+  ["E se eu precisar de algum ajuste?", "Você tem retorno em 15 dias, incluso no protocolo, para avaliarmos o resultado e fazer ajustes se necessário."],
+  ["Quais as formas de pagamento?", "R$ 999 à vista no Pix ou em 3x de R$ 333 sem juros no cartão. A limpeza de pele vem de presente."],
   ["Como agendo?", "Pelo botão de WhatsApp. Nossa equipe responde e confirma o seu horário."],
 ] as const;
 
 function Index() {
+  const heroCta = useRef<HTMLDivElement>(null);
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const el = heroCta.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e) setShowSticky(!e.isIntersecting && e.boundingClientRect.top < 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <div className="bg-background pb-24 text-foreground md:pb-0">
       {/* 1 Hero */}
@@ -63,14 +77,14 @@ function Index() {
         <figure className="mx-auto mt-10 max-w-3xl">
           <img src={duo.url} alt="Amanda Teixeira e Dra. Letícia Fonseca no Studio" width={1600} height={1302}
             fetchPriority="high" className="aspect-[16/13] w-full rounded-2xl object-cover shadow-soft" />
-          <figcaption className="mt-4 grid grid-cols-2 gap-4 text-xs text-muted-foreground sm:text-sm">
+          <figcaption className="mt-4 grid grid-cols-2 gap-4 text-sm text-muted-foreground">
             <span className="text-left">Amanda Teixeira · Estética Regenerativa</span>
             <span className="text-right">Dra. Letícia Fonseca · CRO 79422</span>
           </figcaption>
         </figure>
-        <div className="mt-10 flex flex-col items-center gap-3">
+        <div ref={heroCta} className="mt-10 flex flex-col items-center gap-3">
           <WhatsappButton />
-          <p className="text-xs tracking-wide text-muted-foreground">Aplicação até 15/12 · vagas limitadas</p>
+          <p className="text-sm tracking-wide text-muted-foreground">Aplicação até 15/12 · retorno em 15 dias incluso</p>
         </div>
       </section>
 
@@ -89,7 +103,7 @@ function Index() {
       <section className="mx-auto max-w-5xl px-6 py-20">
         <Eyebrow>COMO FUNCIONA</Eyebrow>
         <div className="mt-10 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <Step n="01" title="Tox" text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12." />
+          <Step n="01" title="Tox" text="Toxina botulínica com a Dra. Letícia Fonseca (CRO 79422). Suaviza as linhas de expressão da testa e da região dos olhos com naturalidade. Aplicação até 15/12, com retorno em 15 dias para ajustes." />
           <div className="flex justify-center"><span className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 text-gold"><Plus className="h-5 w-5" /></span></div>
           <Step n="02" title="Glow" text="Limpeza de pele com Amanda Teixeira. Remove impurezas e cravos e devolve o viço da pele, cerca de 7 dias após a aplicação." />
         </div>
@@ -109,7 +123,28 @@ function Index() {
               </figure>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-lg text-xs text-muted-foreground">Imagens de clientes do Studio, publicadas com autorização. Os resultados podem variar de pessoa para pessoa.</p>
+          <p className="mx-auto mt-8 max-w-lg text-sm text-muted-foreground">Imagens de clientes do Studio, publicadas com autorização. Os resultados podem variar de pessoa para pessoa.</p>
+        </div>
+      </section>
+
+      {/* Oferta */}
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-md rounded-3xl border border-gold/40 bg-card p-8 text-center shadow-soft">
+          <Eyebrow>CONDIÇÃO RÉVEILLON</Eyebrow>
+          <h2 className="mt-5 text-4xl leading-tight">Faça o Tox e ganhe o Glow</h2>
+          <ul className="mt-7 space-y-3 text-left text-base">
+            <li className="flex gap-3"><Spark /> Toxina botulínica com a Dra. Letícia Fonseca</li>
+            <li className="flex gap-3"><Spark /> Limpeza de pele com Amanda Teixeira, <strong className="font-medium">de presente</strong></li>
+            <li className="flex gap-3"><Spark /> Retorno em 15 dias para ajustes, incluso</li>
+          </ul>
+          <div className="mt-8 border-t border-gold/30 pt-7">
+            <p className="text-sm text-muted-foreground">Separado: <span className="line-through">R$ 1.249</span></p>
+            <p className="mt-1 text-sm tracking-[0.2em] text-gold">NO PROTOCOLO</p>
+            <p className="font-serif text-6xl leading-none">R$ 999</p>
+            <p className="mt-3 text-base text-muted-foreground">à vista no Pix ou <strong className="font-medium text-foreground">3x de R$ 333 sem juros</strong></p>
+          </div>
+          <div className="mt-8"><WhatsappButton label="Quero garantir minha vaga" className="w-full" /></div>
+          <p className="mt-3 text-sm text-muted-foreground">Aplicação até 15/12 · vagas limitadas</p>
         </div>
       </section>
 
@@ -166,8 +201,8 @@ function Index() {
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             <div className="space-y-6">
-              <div><p className="text-[11px] font-medium tracking-[0.3em] text-gold">ENDEREÇO</p><p className="mt-2">{ADDRESS}</p></div>
-              <div><p className="text-[11px] font-medium tracking-[0.3em] text-gold">HORÁRIO</p>{HOURS.map((h) => <p key={h} className="mt-2">{h}</p>)}</div>
+              <div><p className="text-xs font-medium tracking-[0.3em] text-gold">ENDEREÇO</p><p className="mt-2">{ADDRESS}</p></div>
+              <div><p className="text-xs font-medium tracking-[0.3em] text-gold">HORÁRIO</p>{HOURS.map((h) => <p key={h} className="mt-2">{h}</p>)}</div>
             </div>
             <iframe title="Mapa do Studio Amanda Teixeira" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
               src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&output=embed`}
@@ -193,12 +228,12 @@ function Index() {
       <section className="bg-card px-6 py-20 text-center">
         <Spark />
         <h2 className="mx-auto mt-3 max-w-xl text-4xl md:text-5xl">Comece seu Réveillon com antecedência</h2>
-        <p className="mt-5 text-muted-foreground">Vagas limitadas para dezembro. Aplicação da toxina até 15/12.</p>
+        <p className="mt-5 text-muted-foreground">Faça o Tox e ganhe o Glow: R$ 999 ou 3x de R$ 333 sem juros.<br />Aplicação da toxina até 15/12 · vagas limitadas.</p>
         <div className="mt-8"><WhatsappButton /></div>
       </section>
 
       {/* 10 */}
-      <footer className="border-t border-gold/30 px-6 py-12 text-center text-xs leading-relaxed text-muted-foreground">
+      <footer className="border-t border-gold/30 px-6 py-12 text-center text-sm leading-relaxed text-muted-foreground">
         <p className="font-serif text-lg text-foreground">Studio Amanda Teixeira · Lavras-MG</p>
         <p className="mt-2">Responsável técnica pelos procedimentos com toxina: Dra. Letícia Fonseca · CRO 79422</p>
         <p>CNPJ: {CNPJ}</p>
@@ -209,7 +244,7 @@ function Index() {
       </footer>
 
       {/* Mobile sticky */}
-      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/30 bg-background/90 p-3 backdrop-blur md:hidden">
+      <div className={`fixed inset-x-0 bottom-0 z-50 border-t border-gold/30 bg-background/90 p-3 backdrop-blur transition-transform duration-300 md:hidden ${showSticky ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!showSticky}>
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={trackWhatsappClick}
           className="flex w-full items-center justify-center gap-2.5 rounded-full bg-gold-gradient py-3.5 text-sm font-medium text-ink shadow-soft">
           <WhatsappIcon /> Agendar minha avaliação
@@ -222,7 +257,7 @@ function Index() {
 function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
     <article className="rounded-2xl border border-gold/30 bg-card p-8 shadow-soft">
-      <p className="text-[11px] tracking-[0.3em] text-gold">ETAPA {n}</p>
+      <p className="text-xs tracking-[0.3em] text-gold">ETAPA {n}</p>
       <h3 className="mt-3 text-4xl">{title}</h3>
       <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
     </article>
